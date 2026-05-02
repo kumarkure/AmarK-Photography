@@ -4,10 +4,24 @@
     box-sizing:border-box;
 }
 
+:root{
+    --ink:#14171b;
+    --charcoal:#20262a;
+    --gold:#e6bf55;
+    --cream:#fff7e5;
+    --mist:rgba(255,255,255,0.82);
+}
+
 body{
-    font-family:Arial, sans-serif;
-    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    font-family:Georgia, "Times New Roman", serif;
+    background:
+        radial-gradient(circle at top left,rgba(230,191,85,0.18),transparent 34rem),
+        linear-gradient(135deg,#14171b,#253139 45%,#49606a);
     color:white;
+}
+
+img{
+    display:block;
 }
 
 /* Header */
@@ -15,12 +29,12 @@ body{
 header{
     text-align:center;
     padding:40px 20px;
-    background:rgba(0,0,0,0.5);
+    background:rgba(20,23,27,0.72);
 }
 
 header h1{
     font-size:60px;
-    color:#ffd700;
+    color:var(--gold);
     margin-bottom:10px;
 }
 
@@ -32,6 +46,7 @@ header p{
 
 nav{
     display:flex;
+    flex-wrap:wrap;
     justify-content:center;
     gap:30px;
     padding:18px;
@@ -47,18 +62,44 @@ nav a{
 }
 
 nav a:hover{
-    color:#ffd700;
+    color:var(--gold);
 }
 
 /* Hero Section */
 
 .hero{
-    height:350px;
+    position:relative;
+    min-height:460px;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
+    overflow:hidden;
     text-align:center;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(90deg,rgba(20,23,27,0.78),rgba(20,23,27,0.2),rgba(20,23,27,0.72)),
+        linear-gradient(0deg,rgba(20,23,27,0.74),transparent 55%);
+}
+
+.hero-image{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 64%;
+}
+
+.hero-content{
+    position:relative;
+    z-index:1;
+    padding:0 20px;
 }
 
 .hero h2{
@@ -68,6 +109,114 @@ nav a:hover{
 
 .hero p{
     font-size:24px;
+}
+
+/* Featured Images */
+
+.image-highlights{
+    display:grid;
+    grid-template-columns:1fr 1.35fr 1fr;
+    grid-auto-rows:320px;
+    gap:18px;
+    padding:26px 30px 56px;
+    background:rgba(20,23,27,0.58);
+}
+
+.highlight-card{
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:8px;
+    box-shadow:0 18px 38px rgba(0,0,0,0.32);
+}
+
+.highlight-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.6s ease;
+}
+
+.highlight-card:hover img{
+    transform:scale(1.04);
+}
+
+.highlight-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg,rgba(20,23,27,0.72),transparent 52%);
+}
+
+.highlight-card figcaption{
+    position:absolute;
+    left:20px;
+    bottom:18px;
+    z-index:1;
+    color:var(--cream);
+    font-size:19px;
+    font-weight:bold;
+    letter-spacing:0.8px;
+}
+
+.highlight-card.wide{
+    transform:translateY(28px);
+}
+
+/* Wedding Section */
+
+.wedding-showcase{
+    display:grid;
+    grid-template-columns:minmax(240px,0.8fr) minmax(0,1.4fr);
+    gap:30px;
+    align-items:center;
+    padding:60px 30px;
+    background:rgba(255,255,255,0.08);
+}
+
+.wedding-copy{
+    max-width:520px;
+}
+
+.wedding-copy span{
+    display:inline-block;
+    color:var(--gold);
+    font-size:15px;
+    font-weight:bold;
+    letter-spacing:1px;
+    margin-bottom:12px;
+    text-transform:uppercase;
+}
+
+.wedding-copy h2{
+    font-size:42px;
+    line-height:1.1;
+    margin-bottom:18px;
+}
+
+.wedding-copy p{
+    color:rgba(255,255,255,0.86);
+    font-size:19px;
+    line-height:1.7;
+}
+
+.wedding-images{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:230px 230px;
+    gap:18px;
+}
+
+.wedding-images img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+    box-shadow:0 14px 30px rgba(0,0,0,0.35);
+}
+
+.wedding-images img:first-child{
+    grid-row:span 2;
 }
 
 /* Gallery */
@@ -83,7 +232,7 @@ nav a:hover{
     width:100%;
     height:350px;
     object-fit:cover;
-    border-radius:20px;
+    border-radius:8px;
     transition:0.5s;
     box-shadow:0 10px 20px rgba(0,0,0,0.5);
 }
@@ -95,19 +244,38 @@ nav a:hover{
 /* About Section */
 
 .about{
-    padding:60px 30px;
-    text-align:center;
+    display:grid;
+    grid-template-columns:minmax(260px,0.8fr) minmax(0,1.2fr);
+    gap:34px;
+    align-items:center;
+    padding:70px 30px;
+    background:rgba(255,255,255,0.06);
+}
+
+.about-image{
+    overflow:hidden;
+    border-radius:8px;
+    box-shadow:0 16px 38px rgba(0,0,0,0.36);
+}
+
+.about-image img{
+    width:100%;
+    height:520px;
+    object-fit:cover;
+}
+
+.about-copy{
+    text-align:left;
 }
 
 .about h2{
     font-size:40px;
-    color:#ffd700;
+    color:var(--gold);
     margin-bottom:20px;
 }
 
 .about p{
     max-width:900px;
-    margin:auto;
     font-size:20px;
     line-height:1.8;
     margin-bottom:20px;
@@ -122,7 +290,7 @@ nav a:hover{
 
 .contact h2{
     font-size:40px;
-    color:#ffd700;
+    color:var(--gold);
     margin-bottom:30px;
 }
 
@@ -149,6 +317,62 @@ nav a:hover{
 footer{
     text-align:center;
     padding:25px;
-    background:rgba(0,0,0,0.6);
+    background:rgba(20,23,27,0.78);
     margin-top:30px;
+}
+
+@media (max-width:800px){
+    header h1{
+        font-size:42px;
+    }
+
+    .hero h2{
+        font-size:38px;
+    }
+
+    .image-highlights{
+        grid-template-columns:1fr;
+        grid-auto-rows:320px;
+        padding:20px;
+    }
+
+    .highlight-card.wide{
+        transform:none;
+    }
+
+    .wedding-showcase{
+        grid-template-columns:1fr;
+        padding:45px 20px;
+    }
+
+    .wedding-copy h2{
+        font-size:34px;
+    }
+
+    .wedding-images{
+        grid-template-columns:1fr;
+        grid-template-rows:repeat(3,320px);
+    }
+
+    .wedding-images img:first-child{
+        grid-row:auto;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+        padding:20px;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+        padding:45px 20px;
+    }
+
+    .about-image img{
+        height:360px;
+    }
+
+    .about-copy{
+        text-align:center;
+    }
 }
